@@ -1,107 +1,126 @@
 import React from "react";
 import { Button } from "./ui/button";
-import {
-  Search,
-  User2,
-  BookOpen,
-  Building2,
-  GraduationCap,
-} from "lucide-react";
+import { Search, Building2, GraduationCap } from "lucide-react";
 import HeroImg from "../assets/hero.png";
 import CountUp from "react-countup";
 
 const Hero = () => {
   return (
-    <div className="bg-slate-800 pt-20 min-h-[calc(100vh-80px)] flex">
-      <div className="max-w-7xl mx-auto flex md:flex-row flex-col items-center gap-16 w-full">
-        {/* LEFT TEXT */}
-        <div className="space-y-7 px-4 md:px-0 flex-1">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-200 leading-tight">
-            Study in India with Confidence <br />
-            <span className="text-amber-400">
+    <section className="pt-24 bg-slate-900">
+      <div className="max-w-7xl mx-auto px-5 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        {/* LEFT CONTENT */}
+        <div className="space-y-6 text-center md:text-left">
+          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-gray-100 leading-tight">
+            Study in India with Confidence
+            <span className="block text-amber-400 mt-2">
               Expert Guidance for 1400+ Colleges
             </span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-xl">
-            Get personalized guidance, trusted support, and expert assistance at
-            every step — from choosing the right college to securing your
-            admission in India.
+
+          <p className="text-gray-300 text-base sm:text-lg max-w-xl mx-auto md:mx-0">
+            Personalized counseling, verified colleges, and complete admission
+            support — all in one trusted platform.
           </p>
 
-          {/* Search Input */}
-          <div className="flex items-center h-14 w-full max-w-[650px]">
+          {/* MODERN SEARCH BAR */}
+          <div className="relative max-w-xl mx-auto md:mx-0">
             <input
               type="text"
-              placeholder="Search your college here"
-              className="bg-gray-200 flex-1 text-gray-800 h-full pl-5 rounded-l-xl
-              placeholder:text-gray-500 focus:outline-none"
+              placeholder="Search colleges, courses, locations..."
+              className="
+      w-full h-14
+      pl-5 pr-24
+      rounded-2xl
+      bg-white/10 backdrop-blur-lg
+      border border-white/20
+      text-gray-100 placeholder-gray-400
+      focus:outline-none focus:ring-2 focus:ring-blue-500
+    "
             />
 
-            <Button className="rounded-l-none rounded-r-xl h-full px-6 flex items-center gap-2 bg-blue-600 hover:bg-blue-700">
+            <Button
+              className="
+      absolute top-1 right-1
+      h-12
+      px-6
+      rounded-xl
+      bg-blue-600 hover:bg-blue-500
+      text-white
+      flex items-center justify-center gap-2
+      transition-all duration-200
+    "
+            >
               <Search className="w-4 h-4" />
-              Search
+              <span className="hidden sm:inline">Search</span>
             </Button>
           </div>
         </div>
 
-        {/* RIGHT IMAGE + BADGES */}
-        <div className="relative flex justify-center flex-1 h-[380px] md:h-[550px] lg:h-[650px] w-full">
+        {/* RIGHT CONTENT */}
+        <div className="flex flex-col items-center gap-8">
           {/* IMAGE */}
-          <div className="absolute bottom-0 md:-bottom-[90px] w-full flex justify-center">
-            <img
-              src={HeroImg}
-              alt="Hero"
-              className="w-[280px] md:w-[450px] lg:w-[480px] object-contain 
-              drop-shadow-[0_15px_35px_rgba(30,144,255,0.45)]"
-            />
-          </div>
+          <div className="relative">
+  <img
+    src={HeroImg}
+    alt="Hero"
+    className="
+      w-[240px] sm:w-[320px] md:w-[420px]
+      object-contain
+      relative z-10
+      [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]
+      [-webkit-mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]
+    "
+  />
+</div>
 
-          {/* BADGE 1 — move to TOP RIGHT */}
-          <div
-            className="
-    absolute
-    top-10 right-6 md:right-12 lg:right-0
-    bg-white shadow-xl px-4 py-3 rounded-xl
-    flex items-center gap-3
-  "
-          >
-            <div className="rounded-full bg-blue-500 p-2 text-white">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold text-xl text-gray-900">
-                <CountUp end={350} className="text-gray-700" />+
-              </h1>
-              <p className="text-sm leading-none font-bold text-blue-600">
-                Colleges Partnered
-              </p>
-            </div>
-          </div>
 
-          {/* BADGE 2 — move to BOTTOM RIGHT */}
-          <div
-            className="
-    absolute
-    bottom-10 right-6 md:right-14 
-    bg-white shadow-xl px-4 py-3 rounded-xl
-    flex items-center gap-3
-  "
-          >
-            <div className="rounded-full bg-green-500 p-2 text-white">
-              <GraduationCap className="w-5 h-5" />
+          {/* BADGES — BELOW IMAGE (NO OVERLAP) */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            {/* BADGE 1 */}
+            <div
+              className="
+              flex items-center gap-3
+              bg-white/10 backdrop-blur-lg
+              border border-white/20
+              px-5 py-4 rounded-2xl
+              shadow-lg
+            "
+            >
+              <div className="p-2 rounded-full bg-blue-600 text-white">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white">
+                  <CountUp end={350} />+
+                </h3>
+                <p className="text-sm text-gray-300">Partnered Colleges</p>
+              </div>
             </div>
-            <div>
-              <h1 className="font-bold text-xl text-gray-900">
-                <CountUp end={1200} className="text-gray-700" />+
-              </h1>
-              <p className="text-gray-500 text-sm leading-none font-bold">
-                Students Guided
-              </p>
+
+            {/* BADGE 2 */}
+            <div
+              className="
+              flex items-center gap-3
+              bg-white/10 backdrop-blur-lg
+              border border-white/20
+              px-5 py-4 rounded-2xl
+              shadow-lg
+            "
+            >
+              <div className="p-2 rounded-full bg-emerald-600 text-white">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white">
+                  <CountUp end={1200} />+
+                </h3>
+                <p className="text-sm text-gray-300">Students Guided</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

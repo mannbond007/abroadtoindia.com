@@ -5,13 +5,21 @@ import Hero from './components/Hero'
 import FeatureSection from './components/FeatureSection'
 import StepsSection from './components/StepsSection'
 
+import { BrowserRouter, Routes } from 'react-router-dom'
+import CollgeCardPage from './components/CollgeCardPage'
+
+
 const App = () => {
   return (
     <div>
-      <Navbar/>
-      <Hero/>
-      <FeatureSection/>
-      <StepsSection/>
+      <BrowserRouter>
+        <Navbar />
+        <Hero />
+        <FeatureSection />
+        <StepsSection />
+        <CollgeCardPage/>
+
+      </BrowserRouter>
     </div>
   )
 }
